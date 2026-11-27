@@ -1,23 +1,21 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
-// @ts-ignore
 import missionIcon from "../assets/our-mission-icon.png";
-// @ts-ignore
 import visionIcon from "../assets/our-vision-icon.png";
 
-const missionText = `Nest Consept olarak misyonumuz, her projede yalnızca estetik değil, yaşamı dönüştüren tasarımlar yaratmaktır. Mimarlık ve peyzaj alanındaki derin bilgimizi, yenilikçi düşünce ve yaratıcı çözümlerle birleştirerek, mekânları işlevsel ve anlamlı hale getiriyoruz.
+const missionText = `Nest Concept olarak misyonumuz, her projede yalnızca estetik değil, yaşamı dönüştüren tasarımlar yaratmaktır. Mimarlık ve peyzaj alanındaki derin bilgimizi, yenilikçi düşünce ve yaratıcı çözümlerle birleştirerek, mekânları işlevsel ve anlamlı hale getiriyoruz.
 
 Her yeni projede, insanın ve doğanın ihtiyaçlarını esas alarak, mekânları sadece şekil değil, duygu ve işlevle biçimlendiriyoruz.
 
 Bizim için her proje, bir vizyonun başlangıcıdır; her tasarım, geleceğe değer katacak ve yaşadıkça gelişecek bir yaşam alanı olmalıdır.
 
-Müşterilerimizin beklentilerini aşmayı, her projede özgünlüğü ve mükemmeliyeti hedef alıyoruz. Nest Consept olarak, sektördeki sınırları zorlayarak, yaşamla uyumlu tasarımlar yaratmaya devam edeceğiz.`;
+Müşterilerimizin beklentilerini aşmayı, her projede özgünlüğü ve mükemmeliyeti hedef alıyoruz. Nest Concept olarak, sektördeki sınırları zorlayarak, yaşamla uyumlu tasarımlar yaratmaya devam edeceğiz.`;
 
-const visionText = `Nest Consept olarak vizyonumuz, sektördeki liderliğimizi sürdürerek, mimarlık ve tasarım dünyasında kalıcı etkiler bırakmaktır. Yılların deneyimiyle şekillenen bakış açımızı, geleceği dönüştüren ve sürdürülebilir çözümler sunan projelere dönüştürmeyi hedefliyoruz.
+const visionText = `Nest Concept olarak vizyonumuz, sektördeki liderliğimizi sürdürerek, mimarlık ve tasarım dünyasında kalıcı etkiler bırakmaktır. Yılların deneyimiyle şekillenen bakış açımızı, geleceği dönüştüren ve sürdürülebilir çözümler sunan projelere dönüştürmeyi hedefliyoruz.
 
 Her projede, estetik ve fonksiyonelliği mükemmel bir uyum içinde birleştirerek, her zaman öncü olmayı amaçlıyoruz. Biz, yalnızca yapılar inşa etmiyoruz; insanı, doğayı ve zamanın gereksinimlerini göz önünde bulundurarak, geleceğe değer katacak mekânlar yaratıyoruz.
 
-Nest Consept, sektördeki en yenilikçi ve ileri görüşlü tasarım anlayışını benimseyerek, her adımda mükemmeliyetin sınırlarını zorlar ve bir sonraki seviyeye taşır. Geleceğin mimarisini inşa etmek için sağlam temeller üzerinde yükseliyoruz ve bu yolculukta en yüksek standartları hedefliyoruz.`;
+Nest Concept, sektördeki en yenilikçi ve ileri görüşlü tasarım anlayışını benimseyerek, her adımda mükemmeliyetin sınırlarını zorlar ve bir sonraki seviyeye taşır. Geleceğin mimarisini inşa etmek için sağlam temeller üzerinde yükseliyoruz ve bu yolculukta en yüksek standartları hedefliyoruz.`;
 
 const sectionRef = ref<HTMLElement | null>(null);
 
@@ -78,15 +76,6 @@ onMounted(() => {
 .mission-vision {
   padding: 5rem 2rem;
   background: #f5f3f0;
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.mission-vision.in-view {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .columns-container {
@@ -102,15 +91,32 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.column.animate-in {
-  opacity: 1;
-  transform: translateY(0);
+@media (prefers-reduced-motion: no-preference) {
+  .mission-vision {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .mission-vision.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .column {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .column.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .mission-column {
@@ -133,21 +139,6 @@ onMounted(() => {
   object-fit: contain;
   opacity: 0.9;
   mix-blend-mode: multiply;
-  transform: scale(0.8) rotate(-5deg);
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
-    opacity 0.6s ease;
-}
-
-.column.animate-in .icon-image {
-  transform: scale(1) rotate(0deg);
-  opacity: 0.9;
-}
-
-.icon-image:hover {
-  transform: scale(1.1) rotate(5deg);
-  opacity: 1;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
-    opacity 0.3s ease;
 }
 
 .title {
@@ -155,30 +146,48 @@ onMounted(() => {
   font-weight: var(--font-weight-regular);
   color: var(--color-primary);
   margin: 0;
-  opacity: 0;
-  transform: translateX(-20px);
-  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s,
-    transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
-}
-
-.column.animate-in .title {
-  opacity: 1;
-  transform: translateX(0);
 }
 
 .text-content {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s,
-    transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
 }
 
-.column.animate-in .text-content {
-  opacity: 1;
-  transform: translateY(0);
+@media (prefers-reduced-motion: no-preference) {
+  .icon-image {
+    transform: scale(0.8) rotate(-5deg);
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+      opacity 0.6s ease;
+  }
+
+  .column.animate-in .icon-image {
+    transform: scale(1) rotate(0deg);
+  }
+
+  .title {
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s,
+      transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+  }
+
+  .column.animate-in .title {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .text-content {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s,
+      transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
+  }
+
+  .column.animate-in .text-content {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .text-content p {

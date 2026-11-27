@@ -1,31 +1,27 @@
 <script setup lang="ts">
-const scrollToSection = (sectionId: string) => {
-  const section = document.getElementById(sectionId);
-  if (section) {
-    const offset = 80; // Adjust this value based on your header height
-    const elementPosition = section.getBoundingClientRect().top;
-    const offsetPosition = elementPosition + window.pageYOffset - offset;
+import { scrollToSection } from "../../utils/scrollToSection";
 
-    window.scrollTo({
-      top: offsetPosition,
-      behavior: "smooth",
-    });
-  }
-};
-
-const scrollToServices = () => scrollToSection("services");
-const scrollToMissionVision = () => scrollToSection("mission-vision");
-const scrollToPrinciples = () => scrollToSection("principles");
-const scrollToContact = () => scrollToSection("contact");
+const links = [
+  { href: "#services", id: "services", label: "HİZMETLERİMİZ" },
+  { href: "#mission-vision", id: "mission-vision", label: "MİSYON & VİZYONUMUZ" },
+  { href: "#principles", id: "principles", label: "MİMARİ İLKELERİMİZ" },
+  { href: "#projects", id: "projects", label: "PROJELERİMİZ" },
+  { href: "#contact", id: "contact", label: "İLETİŞİM" },
+];
 </script>
 
 <template>
   <div>
-    <nav>
-      <a class="link" @click="scrollToServices">HİZMETLERİMİZ</a>
-      <a class="link" @click="scrollToMissionVision">MİSYON & VİZYONUMUZ</a>
-      <a class="link" @click="scrollToPrinciples">MİMARİ İLKELERİMİZ</a>
-      <a class="link" @click="scrollToContact">İLETİŞİM</a>
+    <nav aria-label="Ana menü">
+      <a
+        v-for="link in links"
+        :key="link.id"
+        class="link"
+        :href="link.href"
+        @click="scrollToSection(link.id, $event)"
+      >
+        {{ link.label }}
+      </a>
     </nav>
   </div>
 </template>
@@ -40,7 +36,7 @@ nav {
     color: var(--color-primary);
     font-size: var(--text-size-large);
     text-decoration: none;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     padding: 0.5rem 0;
     cursor: pointer;
@@ -59,7 +55,6 @@ nav {
 
   .link:hover {
     color: var(--color-secondary);
-    transform: translateY(-2px);
   }
 
   .link:hover::after {

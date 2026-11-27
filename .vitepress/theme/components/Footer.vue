@@ -1,24 +1,15 @@
 <script setup lang="ts">
+import { scrollToSection } from "../utils/scrollToSection";
+
 const currentYear = new Date().getFullYear();
 
-const scrollToSection = (sectionId: string) => {
-  const section = document.getElementById(sectionId);
-  if (section) {
-    const offset = 80;
-    const elementPosition = section.getBoundingClientRect().top;
-    const offsetPosition = elementPosition + window.pageYOffset - offset;
-
-    window.scrollTo({
-      top: offsetPosition,
-      behavior: "smooth",
-    });
-  }
-};
-
-const scrollToServices = () => scrollToSection("services");
-const scrollToMissionVision = () => scrollToSection("mission-vision");
-const scrollToPrinciples = () => scrollToSection("principles");
-const scrollToContact = () => scrollToSection("contact");
+const links = [
+  { href: "#services", id: "services", label: "Hizmetlerimiz" },
+  { href: "#mission-vision", id: "mission-vision", label: "Misyon & Vizyonumuz" },
+  { href: "#principles", id: "principles", label: "Mimari İlkelerimiz" },
+  { href: "#projects", id: "projects", label: "Projelerimiz" },
+  { href: "#contact", id: "contact", label: "İletişim" },
+];
 </script>
 
 <template>
@@ -64,21 +55,14 @@ const scrollToContact = () => scrollToSection("contact");
         <div class="footer-section">
           <h3 class="footer-title">Hızlı Linkler</h3>
           <ul class="footer-links">
-            <li>
-              <a @click="scrollToServices" class="footer-link">Hizmetlerimiz</a>
-            </li>
-            <li>
-              <a @click="scrollToMissionVision" class="footer-link"
-                >Misyon & Vizyonumuz</a
+            <li v-for="link in links" :key="link.id">
+              <a
+                :href="link.href"
+                class="footer-link"
+                @click="scrollToSection(link.id, $event)"
               >
-            </li>
-            <li>
-              <a @click="scrollToPrinciples" class="footer-link"
-                >Mimari İlkelerimiz</a
-              >
-            </li>
-            <li>
-              <a @click="scrollToContact" class="footer-link">İletişim</a>
+                {{ link.label }}
+              </a>
             </li>
           </ul>
         </div>

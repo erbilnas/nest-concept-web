@@ -1,7 +1,16 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import { scrollToSection } from "../../utils/scrollToSection";
 
 const isOpen = ref(false);
+
+const links = [
+  { href: "#services", id: "services", label: "HİZMETLERİMİZ" },
+  { href: "#mission-vision", id: "mission-vision", label: "MİSYON & VİZYONUMUZ" },
+  { href: "#principles", id: "principles", label: "MİMARİ İLKELERİMİZ" },
+  { href: "#projects", id: "projects", label: "PROJELERİMİZ" },
+  { href: "#contact", id: "contact", label: "İLETİŞİM" },
+];
 
 const toggleSidebar = () => {
   isOpen.value = !isOpen.value;
@@ -11,29 +20,21 @@ const closeSidebar = () => {
   isOpen.value = false;
 };
 
-const scrollToSection = (sectionId: string) => {
-  const section = document.getElementById(sectionId);
-  if (section) {
-    const offset = 80; // Adjust this value based on your header height
-    const elementPosition = section.getBoundingClientRect().top;
-    const offsetPosition = elementPosition + window.pageYOffset - offset;
-
-    window.scrollTo({
-      top: offsetPosition,
-      behavior: "smooth",
-    });
-  }
+const onNavClick = (sectionId: string, event: Event) => {
+  scrollToSection(sectionId, event);
   closeSidebar();
 };
-
-const scrollToServices = () => scrollToSection("services");
-const scrollToMissionVision = () => scrollToSection("mission-vision");
-const scrollToPrinciples = () => scrollToSection("principles");
-const scrollToContact = () => scrollToSection("contact");
 </script>
 
 <template>
-  <div class="mobile-menu-button" @click="toggleSidebar">
+  <button
+    type="button"
+    class="mobile-menu-button"
+    :aria-expanded="isOpen"
+    aria-controls="mobile-sidebar"
+    aria-label="Menüyü aç"
+    @click="toggleSidebar"
+  >
     <svg
       :width="24"
       :height="24"
@@ -43,20 +44,30 @@ const scrollToContact = () => scrollToSection("contact");
       stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
+      aria-hidden="true"
     >
       <line x1="3" y1="12" x2="21" y2="12" />
       <line x1="3" y1="6" x2="21" y2="6" />
       <line x1="3" y1="18" x2="21" y2="18" />
     </svg>
-  </div>
+  </button>
 
   <transition name="sidebar-fade">
-    <div v-if="isOpen" class="sidebar-overlay" @click="closeSidebar"></div>
+    <div
+      v-if="isOpen"
+      class="sidebar-overlay"
+      @click="closeSidebar"
+    ></div>
   </transition>
 
-  <div class="sidebar" :class="{ 'sidebar-open': isOpen }">
+  <div
+    id="mobile-sidebar"
+    class="sidebar"
+    :class="{ 'sidebar-open': isOpen }"
+    :aria-hidden="!isOpen"
+  >
     <div class="sidebar-content">
-      <button class="close-btn" @click="closeSidebar" aria-label="Kapat">
+      <button class="close-btn" type="button" @click="closeSidebar" aria-label="Kapat">
         <svg
           width="28"
           height="28"
@@ -66,16 +77,22 @@ const scrollToContact = () => scrollToSection("contact");
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
+          aria-hidden="true"
         >
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
       </button>
-      <nav>
-        <a class="link" @click="scrollToServices">HİZMETLERİMİZ</a>
-        <a class="link" @click="scrollToMissionVision">MİSYON & VİZYONUMUZ</a>
-        <a class="link" @click="scrollToPrinciples">MİMARİ İLKELERİMİZ</a>
-        <a class="link" @click="scrollToContact">İLETİŞİM</a>
+      <nav aria-label="Mobil menü">
+        <a
+          v-for="link in links"
+          :key="link.id"
+          class="link"
+          :href="link.href"
+          @click="onNavClick(link.id, $event)"
+        >
+          {{ link.label }}
+        </a>
       </nav>
       <div class="social-links">
         <a
@@ -96,6 +113,7 @@ const scrollToContact = () => scrollToSection("contact");
               stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
+              aria-hidden="true"
             >
               <rect x="2" y="2" width="20" height="20" rx="5" />
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
@@ -114,6 +132,8 @@ const scrollToContact = () => scrollToSection("contact");
   display: none;
   cursor: pointer;
   padding: 0.5rem;
+  background: transparent;
+  border: none;
 }
 
 .sidebar-overlay {
@@ -191,7 +211,8 @@ nav {
   background: rgba(255, 255, 255, 0.05);
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
   text-decoration: none;
   width: 100%;
@@ -201,8 +222,6 @@ nav {
 .social-link:hover {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.2);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .social-icon-wrapper {
@@ -367,5 +386,16 @@ nav {
 
 .close-btn:hover svg {
   stroke: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar-overlay,
+  .sidebar-fade-enter-active,
+  .sidebar-fade-leave-active,
+  .link,
+  .social-link {
+    transition: none;
+  }
 }
 </style>

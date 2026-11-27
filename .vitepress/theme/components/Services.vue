@@ -1,10 +1,7 @@
 <script setup lang="ts">
 import { ComponentPublicInstance, onMounted, ref } from "vue";
-// @ts-ignore
 import buildingImg from "../assets/services-building.png";
-// @ts-ignore
 import architectureImg from "../assets/services-architecture.png";
-// @ts-ignore
 import landscapeImg from "../assets/services-landscape.png";
 
 const services = [
@@ -51,7 +48,7 @@ onMounted(() => {
 
 <template>
   <div class="services" id="services">
-    <h1 class="title">HİZMETLERİMİZ</h1>
+    <h2 class="title">HİZMETLERİMİZ</h2>
     <div class="service-cards">
       <div
         class="service-card"
@@ -99,22 +96,25 @@ onMounted(() => {
   border-radius: 4px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    scale 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.service-card.in-view {
-  opacity: 1;
-  transform: translateY(0);
 }
 
-.service-card:hover {
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-  transform: translateY(-8px) scale(1.035);
-  z-index: 1;
+@media (prefers-reduced-motion: no-preference) {
+  .service-card {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .service-card.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .service-card:hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  }
 }
 
 .service-card img {

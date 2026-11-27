@@ -7,49 +7,49 @@ const principles = [
     title: "DIŞ CEPHE TASARIMI: İLK İZLENİMİN GÜCÜ",
     description:
       "Yapının dış yüzeyi, sadece görsel bir kaplama değil; binanın ruhunu dışa vuran bir ifadedir. Cephede kullandığımız malzemeler, renkler ve dokular, yapının çevresiyle kurduğu diyalogu belirler. ",
-    image: "/principles/principle-01.png", // Placeholder - replace with actual image
+    image: "/principles/principle-01.webp",
   },
   {
     number: "02",
     title: "İÇ MEKÂN: FONKSİYONEL VE ESTETİK DENGE",
     description:
       "Yaşam alanlarının iç tasarımında, gün ışığının yönünden, hacimlerin nefes almasına kadar her unsur planlamamızın bir parçasıdır. Her mekân, kullanıcısının yaşam ritmine uygun şekilde kurgulanır.",
-    image: "/principles/principle-02.png", // Placeholder - replace with actual image
+    image: "/principles/principle-02.webp",
   },
   {
     number: "03",
     title: "MALZEME SEÇİMİ: KALİTE, DOKU VE DAYANIKLILIK",
     description:
       "Zamanla yaş alacak yapılar için doğru malzeme seçimi çok önemlidir. Malzemelerin yalnızca görünüşünü değil, ömrünü ve çevresel etkilerini de değerlendiririz.",
-    image: "/principles/principle-03.png", // Placeholder - replace with actual image
+    image: "/principles/principle-03.webp",
   },
   {
     number: "04",
     title: "ORANLAR VE PROPORSİYON: GÖRSEL DENGE ARAYIŞI",
     description:
       "Bir yapının göze hoş gelmesi, doğru oranlarla kurulan dengeden doğar. Estetik geometri anlayışımız, yapıların insani ölçekte ve uyumlu biçimde tasarlanmasını sağlar.",
-    image: "/principles/principle-04.png", // Placeholder - replace with actual image
+    image: "/principles/principle-04.webp",
   },
   {
     number: "05",
     title: "IŞIK VE GÖLGE: MEKANA CAN VEREN UNSURLAR",
     description:
       "Doğal ışığın iç mekâna nasıl girdiği, gölgelerin nasıl hareket ettiği bizim için teknik değil, sanatsal bir meseledir. Işıkla oynamayı, mekâna ruh katmanın yollarından biri olarak görürüz.",
-    image: "/principles/principle-05.png", // Placeholder - replace with actual image
+    image: "/principles/principle-05.webp",
   },
   {
     number: "06",
     title: "ÇEVREYLE UYUM: DOĞAYA SAYGILI TASARIM",
     description:
       "Her yapı, inşa edildiği coğrafyanın bir parçasıdır. Bu nedenle çevreye zarar vermeyen, topografyayı gözeten, doğaya saygılı tasarımlar geliştiririz.",
-    image: "/principles/principle-06.png", // Placeholder - replace with actual image
+    image: "/principles/principle-06.webp",
   },
   {
     number: "07",
     title: "DEPREM DAYANIKLILIĞI: GÜVENLİĞİN ESTETİKLE BULUŞMASI",
     description:
       "Estetik anlayışımızı, yapı güvenliğinden ayrı düşünmeyiz. Bölgesel risklere uygun mühendislik çözümleriyle, depreme dayanıklı yapılar üretir; güvenliği mimari tasarımın temel bir parçası olarak ele alırız.",
-    image: "/principles/principle-07.png", // Placeholder - replace with actual image
+    image: "/principles/principle-07.webp",
   },
 ];
 
@@ -79,7 +79,7 @@ onMounted(() => {
 
 <template>
   <div class="architectural-principles" id="principles">
-    <h1 class="title">MİMARİ İLKELERİMİZ</h1>
+    <h2 class="title">MİMARİ İLKELERİMİZ</h2>
     <div class="principles-grid">
       <div
         class="principle-card"
@@ -162,24 +162,26 @@ onMounted(() => {
   overflow: hidden;
   box-shadow: var(--shadow-md);
   border: 1px solid rgba(73, 63, 58, 0.08);
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity var(--transition-slower) cubic-bezier(0.4, 0, 0.2, 1),
-    transform var(--transition-slower) cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow var(--transition-base), border-color var(--transition-base),
-    transform var(--transition-base);
-  will-change: transform, opacity;
 }
 
-.principle-card.in-view {
-  opacity: 1;
-  transform: translateY(0);
-}
+@media (prefers-reduced-motion: no-preference) {
+  .principle-card {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity var(--transition-slower) cubic-bezier(0.4, 0, 0.2, 1),
+      transform var(--transition-slower) cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow var(--transition-base), border-color var(--transition-base);
+  }
 
-.principle-card:hover {
-  box-shadow: var(--shadow-xl);
-  border-color: rgba(73, 63, 58, 0.12);
-  transform: translateY(-4px);
+  .principle-card.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .principle-card:hover {
+    box-shadow: var(--shadow-xl);
+    border-color: rgba(73, 63, 58, 0.12);
+  }
 }
 
 /* Alternating card backgrounds for visual rhythm */

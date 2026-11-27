@@ -4,9 +4,9 @@ import HeroSectionNavigation from "./HeroSectionNavigation.vue";
 import HeroSectionSlides from "./HeroSectionSlides.vue";
 
 const images = [
-  "/banner/banner-01.png",
-  "/banner/banner-02.jpeg",
-  "/banner/banner-03.jpeg",
+  "/banner/banner-01.webp",
+  "/banner/banner-02.webp",
+  "/banner/banner-03.webp",
 ];
 
 const current = ref(0);

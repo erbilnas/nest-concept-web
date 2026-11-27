@@ -1,25 +1,13 @@
 import { writeFileSync } from "fs";
 import { join } from "path";
 
-// Update this with your actual domain
 const SITE_URL = "https://nest-concept.com";
 
-// List all your pages/routes here
 const pages = [
   {
     url: "",
-    changefreq: "daily",
+    changefreq: "weekly",
     priority: 1.0,
-  },
-  {
-    url: "api-examples",
-    changefreq: "weekly",
-    priority: 0.8,
-  },
-  {
-    url: "markdown-examples",
-    changefreq: "weekly",
-    priority: 0.8,
   },
 ];
 
@@ -43,4 +31,3 @@ ${pages
 const outputPath = join(process.cwd(), "dist", "sitemap.xml");
 writeFileSync(outputPath, sitemap, "utf-8");
 console.log("✅ Sitemap generated successfully at:", outputPath);
-

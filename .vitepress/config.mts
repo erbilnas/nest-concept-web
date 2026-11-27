@@ -8,6 +8,7 @@ export default defineConfig({
   base: "/",
   outDir: "dist",
   cleanUrls: true,
+  srcExclude: ["**/README.md", "**/LICENSE.md"],
 
   // SEO Configuration
   lang: "tr",
@@ -36,17 +37,17 @@ export default defineConfig({
       {
         name: "keywords",
         content:
-          "nest concept, mimarlık, peyzaj mimarlığı, yapı, inşaat, mimari tasarım, peyzaj tasarımı, inşaat projeleri, yapı danışmanlığı, mimarlık hizmetleri, peyzaj hizmetleri, inşaat hizmetleri, yapı hizmetleri, Türkiye, İstanbul",
+          "nest concept, mimarlık, peyzaj mimarlığı, yapı, inşaat, mimari tasarım, peyzaj tasarımı, inşaat projeleri, yapı danışmanlığı, mimarlık hizmetleri, peyzaj hizmetleri, inşaat hizmetleri, yapı hizmetleri, Türkiye, Sakarya, Serdivan",
       },
     ],
     ["meta", { name: "robots", content: "index, follow" }],
     ["meta", { name: "googlebot", content: "index, follow" }],
 
-    // Geo-targeting for Turkey
-    ["meta", { name: "geo.region", content: "TR" }],
-    ["meta", { name: "geo.placename", content: "Turkey" }],
-    ["meta", { name: "geo.position", content: "39.9334;32.8597" }],
-    ["meta", { name: "ICBM", content: "39.9334, 32.8597" }],
+    // Geo-targeting for Sakarya
+    ["meta", { name: "geo.region", content: "TR-54" }],
+    ["meta", { name: "geo.placename", content: "Serdivan, Sakarya" }],
+    ["meta", { name: "geo.position", content: "40.7838;30.3666" }],
+    ["meta", { name: "ICBM", content: "40.7838, 30.3666" }],
 
     // Language and Content
     ["meta", { name: "language", content: "Turkish" }],
@@ -73,7 +74,7 @@ export default defineConfig({
       "meta",
       {
         property: "og:image",
-        content: "https://nest-concept.com/banner/banner-01.png",
+        content: "https://nest-concept.com/banner/banner-01.webp",
       },
     ],
     ["meta", { property: "og:image:width", content: "1200" }],
@@ -111,7 +112,7 @@ export default defineConfig({
       "meta",
       {
         name: "twitter:image",
-        content: "https://nest-concept.com/banner/banner-01.png",
+        content: "https://nest-concept.com/banner/banner-01.webp",
       },
     ],
     [
@@ -165,13 +166,20 @@ export default defineConfig({
           "Mimarlık, peyzaj, yapı ve inşaat alanlarında profesyonel hizmetler sunan modern çözümler şirketi",
         url: "https://nest-concept.com",
         logo: "https://nest-concept.com/favicon.png",
+        sameAs: ["https://www.instagram.com/conceptsnest/"],
         address: {
           "@type": "PostalAddress",
+          streetAddress:
+            "Arabacıalanı Mah. Mehmet Akif Ersoy Cad. Aydın İş Merkezi No:44 K:1 D:22",
+          addressLocality: "Serdivan",
+          addressRegion: "Sakarya",
           addressCountry: "TR",
         },
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "Müşteri Hizmetleri",
+          telephone: "+90-530-590-6100",
+          email: "info@conceptnest.com.tr",
           availableLanguage: "Turkish",
         },
         hasOfferCatalog: {
@@ -227,23 +235,8 @@ export default defineConfig({
           "Mimarlık, peyzaj, yapı ve inşaat alanlarında profesyonel hizmetler",
         url: "https://nest-concept.com",
         inLanguage: "tr-TR",
-        potentialAction: {
-          "@type": "SearchAction",
-          target: "https://nest-concept.com/search?q={search_term_string}",
-          "query-input": "required name=search_term_string",
-        },
       }),
     ],
 
-    // Leaflet CSS for map
-    [
-      "link",
-      {
-        rel: "stylesheet",
-        href: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
-        integrity: "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=",
-        crossorigin: "",
-      },
-    ],
   ],
 });

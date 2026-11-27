@@ -8,7 +8,7 @@
 
     <div class="content">
       <p>
-        Nest Consept olarak, yılların deneyimiyle şekillenen birikimimizi,
+        Nest Concept olarak, yılların deneyimiyle şekillenen birikimimizi,
         mimarlık, tasarım uygulama ve peyzaj alanlarında yeni bir vizyonla
         birleştiriyoruz. Her projede, sadece bir yapı değil; yaşamın içinden
         doğan, estetikle işlevselliği harmanlayan mekânlar inşa ediyoruz.
@@ -28,7 +28,7 @@
         veren, zamana meydan okuyan ve duygusal bağ kuran mekânlar yaratmaktır.
       </p>
       <p class="quote">
-        "Nest Consept ile , tutkuyla şekillenen , zamansız ve kaliteyle
+        "Nest Concept ile, tutkuyla şekillenen, zamansız ve kaliteyle
         bütünleşen yaşam alanlarına adım atın."
       </p>
     </div>
